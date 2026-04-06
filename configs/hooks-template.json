@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit",
+        "command": "echo 'Pre-edit check: Verify target is within team directory'",
+        "description": "編輯前確認目標檔案在團隊目錄內"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash(git commit)",
+        "command": "echo 'Post-commit: Consider running lint/build'",
+        "description": "commit 後提醒跑 lint"
+      }
+    ],
+    "SessionStart": [
+      {
+        "command": "bash scripts/session-init.sh $ROLE_NAME",
+        "description": "啟動時自動讀取 .pending 和 board.md 摘要"
+      }
+    ]
+  },
+  "_comment": "這是 hooks 配置模板。InfraBuilder 會根據團隊需求客製化後 propagate。"
+}

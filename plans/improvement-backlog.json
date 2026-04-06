@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "last_updated": "2026-04-06",
+  "items": [
+    {
+      "id": 1,
+      "title": "固定化現有商業團隊的 Strategist 角色定義",
+      "description": "ltc-business 和 origin-coop 的 strategist.md 可能超過 50 行，需要拆解到 skills/",
+      "type": "design",
+      "priority": "high",
+      "passes": false,
+      "target_teams": ["ltc-business", "origin-coop"],
+      "acceptance_criteria": [
+        "strategist.md ≤ 50 行",
+        "至少拆出 2 個 skills",
+        "Evaluator 歷史模擬通過率 > 90%"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "建立所有團隊的 hooks 配置",
+      "description": "參考 configs/hooks-template.json，為每個團隊客製化 hooks",
+      "type": "build",
+      "priority": "high",
+      "passes": false,
+      "target_teams": ["all"],
+      "acceptance_criteria": [
+        "每個團隊有 SessionStart hook",
+        "pre-edit 安全檢查生效",
+        "validate-team.sh 通過"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "研究並整合 Codex CLI MCP Server",
+      "description": "評估 codex-mcp-server 是否能增強團隊能力",
+      "type": "research",
+      "priority": "medium",
+      "passes": false,
+      "target_teams": [],
+      "acceptance_criteria": [
+        "Researcher 產出可行性報告",
+        "評估 tool thrash 風險",
+        "提出整合方案"
+      ]
+    }
+  ]
+}
